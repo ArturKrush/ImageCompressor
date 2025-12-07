@@ -1,0 +1,96 @@
+﻿<Window x:Class="CompressionMethods.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Compression Methods"
+        MinWidth="900" MinHeight="600"
+        Background="White" Foreground="Black"
+        UseLayoutRounding="True"
+        WindowState="Maximized">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="180"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхня панель керування -->
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,10">
+            <Button Content="Choose image" Width="140" Height="36" Margin="6" Click="LoadImage_Click"/>
+            <Button Content="Compress" Width="120" Height="36" Margin="6" Click="Compress_Click"/>
+            <Button Content="Decompress" Width="120" Height="36" Margin="6" Click="Decompress_Click"/>
+
+            <StackPanel Orientation="Vertical" Margin="30,0,0,0" VerticalAlignment="Center">
+                <TextBlock Text="Algorithm:" FontWeight="Bold" Margin="0,0,0,4"/>
+                <ComboBox x:Name="AlgorithmCombo"
+                          Width="200" Height="26"
+                          SelectionChanged="AlgorithmCombo_SelectionChanged">
+                    <ComboBoxItem Content="Improved RLE"/>
+                </ComboBox>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Основна область з двома зображеннями -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Оригінальне зображення -->
+            <Grid Grid.Column="0" Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Original Image"
+                           FontSize="16" FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,8"/>
+
+                <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1"
+                        Background="#FFEEEEEE" CornerRadius="4"
+                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                        Margin="10">
+                    <Viewbox Stretch="Uniform" StretchDirection="Both">
+                        <Image x:Name="OriginalImage" Stretch="Uniform"/>
+                    </Viewbox>
+                </Border>
+            </Grid>
+
+            <!-- Відновлене зображення -->
+            <Grid Grid.Column="1" Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Decompressed Image"
+                           FontSize="16" FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,8"/>
+
+                <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1"
+                        Background="#FFEEEEEE" CornerRadius="4"
+                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                        Margin="10">
+                    <Viewbox Stretch="Uniform" StretchDirection="Both">
+                        <Image x:Name="DecompressedImage" Stretch="Uniform"/>
+                    </Viewbox>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Лог -->
+        <TextBox x:Name="LogBox"
+                 Grid.Row="2"
+                 IsReadOnly="True"
+                 FontFamily="Consolas"
+                 TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 Background="White"
+                 Foreground="Black"
+                 Margin="0,10,0,0"/>
+    </Grid>
+</Window>
